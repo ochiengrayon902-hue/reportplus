@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReportPlus - Garden Estate</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f4f7}
+header{background:#0f3b2e;color:white;padding:18px;text-align:center}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;opacity:.9}
+nav{display:flex;gap:8px;overflow-x:auto;background:white;padding:10px;position:sticky;top:0}
+nav button{border:1px solid #0f3b2e;background:white;color:#0f3b2e;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+nav button.active{background:#0f3b2e;color:white}
+.card{background:white;margin:12px;padding:16px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.btn{background:#0f3b2e;color:white;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
+.btn2{background:#f59e0b;color:white;border:0;padding:10px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;margin-top:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid #eee;padding:8px;text-align:left}
+.badge{background:#e6f4ea;color:#0f3b2e;padding:4px 8px;border-radius:20px;font-size:12px}
+small{color:#666}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 ReportPlus</h1>
+<p>Garden Estate Secondary School | LIVE SYSTEM</p>
+<p id="count">0 Students Loaded</p>
+</header>
+
+<nav>
+<button onclick="show('home',this)" class="active">Home</button>
+<button onclick="show('parent',this)">Parent Login</button>
+<button onclick="show('admin',this)">Admin / Upload</button>
+<button onclick="show('students',this)">All Students</button>
+</nav>
+
+<div id="home" class="card">
+<h2>Welcome to ReportPlus</h2>
+<p>Parents check results, fees and attendance. Teachers enter marks. Principal sees whole school.</p>
+<h3>Try it now:</h3>
+<p><b>1.</b> Go to Admin / Upload - upload the sample CSV</p>
+<p><b>2.</b> Go to Parent Login - type <b>GE001</b></p>
+<p><b>3.</b> See Amara's report instantly</p>
+<button class="btn" onclick="loadSample()">Load Sample Students (Demo)</button>
+<p><small>This version saves students in this browser. For a real school, we connect a real database later.</small></p>
+</div>
+
+<div id="parent" class="card" style="display:none">
+<h2>Parent Login</h2>
+<p>Enter Admission Number e.g. GE001</p>
+<input id="admInput" placeholder="Admission No e.g. GE001">
+<button class="btn" onclick="findStudent()">View My Child Report</button>
+<div id="parentResult"></div>
+</div>
+
+<div id="admin" class="card" style="display:none">
+<h2>Admin - Upload Students</h2>
+<p>Ask school for Excel list with columns:</p>
+<p><b>Name, AdmissionNo, Class, ParentPhone, FeesBalance</b></p>
+<p>Save Excel as <b>CSV</b> file, then upload here:</p>
+<input type="file" id="csvFile" accept=".csv">
+<button class="btn" onclick="uploadCSV()">Upload Students</button>
+<button class="btn2" onclick="downloadTemplate()">Download Empty Template CSV</button>
+<hr>
+<h3>Add One Student Manually</h3>
+<input id="nName" placeholder="Full Name">
+<input id="nAdm" placeholder="Admission No e.g. GE105">
+<input id="nClass" placeholder="Class e.g. Form 2 West">
+<input id="nPhone" placeholder="Parent Phone e.g. 0712345678">
+<input id="nFees" placeholder="Fees Balance e.g. 12000" type="number">
+<button class="btn" onclick="addOne()">Add Student</button>
+<button class="btn2" onclick="clearAll()" style="background:#dc2626">Clear All Students</button>
+<div id="adminMsg"></div>
+</div>
+
+<div id="students" class="card" style="display:none">
+<h2>All Students</h2>
+<input id="searchBox" placeholder="Search name or admission..." oninput="renderList()">
+<div id="list"></div>
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem('rp_students')||'[]');
+function save(){ localStorage.setItem('rp_students', JSON.stringify(students)); updateCount(); renderList(); }
+function updateCount(){ document.getElementById('count').innerText = students.length + ' Students Loaded'; }
+function show(id,btn){
+  ['home','parent','admin','students'].forEach(x=>document.getElementById(x).style.display='none');
+  document.getElementById(id).style.display='block';
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+function loadSample(){
+  students=[
+    {name:'Amara Wanjiru',adm:'GE001',cls:'Form 2 West',phone:'0712345678',fees:0},
+    {name:'Kevin Otieno',adm:'GE002',cls:'Form 2 West',phone:'0722345678',fees:15000},
+    {name:'Zawadi Muthoni',adm:'GE003',cls:'Form 1 East',phone:'0733345678',fees:5000},
+    {name:'Brian Kamau',adm:'GE004',cls:'Form 3 North',phone:'0744345678',fees:20000},
+  ]; save(); alert('4 sample students loaded! Now go to Parent Login and try GE001');
+}
+function findStudent(){
+  let adm=document.getElementById('admInput').value.trim().toUpperCase();
+  let s=students.find(x=>x.adm.toUpperCase()===adm);
+  let el=document.getElementById('parentResult');
+  if(!s){ el.innerHTML='<p style="color:red">Not found. Check admission no or ask admin to upload list.</p>'; return; }
+  el.innerHTML=`<hr><h3>${s.name}</h3><p>Adm: ${s.adm} | Class: ${s.cls}</p><p>Parent: ${s.phone}</p><p><b>Fees Balance: KES ${s.fees}</b> <span class="badge">${s.fees==0?'PAID':'PENDING'}</span></p><p><b>Results (Demo):</b><br>Maths: 78 | English: 82 | Science: 75<br>Average: 78.3 | Grade: A- | Position: 3/42</p><p>Teacher Comment: Excellent progress, keep it up!</p><button class="btn" onclick="alert('PDF download - connected in full version')">Download / Print Report as PDF</button>`;
+}
+function addOne(){
+  let s={name:document.getElementById('nName').value.trim(), adm:document.getElementById('nAdm').value.trim().toUpperCase(), cls:document.getElementById('nClass').value.trim(), phone:document.getElementById('nPhone').value.trim(), fees:parseInt(document.getElementById('nFees').value||0)};
+  if(!s.name||!s.adm){ alert('Name and Admission No required'); return; }
+  students.push(s); save(); document.getElementById('adminMsg').innerHTML='<p style="color:green">Added '+s.name+'</p>';
+}
+function uploadCSV(){
+  let f=document.getElementById('csvFile').files[0];
+  if(!f){ alert('Choose a CSV file first'); return; }
+  let r=new FileReader();
+  r.onload=function(e){
+    let lines=e.target.result.split('\n');
+    let added=0;
+    for(let i=1;i<lines.length;i++){
+      let cols=lines[i].split(',').map(c=>c.trim().replace(/"/g,''));
+      if(cols.length<2||!cols[0]) continue;
+      students.push({name:cols[0], adm:(cols[1]||'').toUpperCase(), cls:cols[2]||'', phone:cols[3]||'', fees:parseInt(cols[4]||0)});
+      added++;
+    }
+    save(); alert(added+' students uploaded!');
+  }; r.readAsText(f);
+}
+function downloadTemplate(){
+  let csv='Name,AdmissionNo,Class,ParentPhone,FeesBalance\nAmara Wanjiru,GE001,Form 2 West,0712345678,0\nKevin Otieno,GE002,Form 2 West,0722345678,15000\n';
+  let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='reportplus_template.csv'; a.click();
+}
+function renderList(){
+  let q=(document.getElementById('searchBox').value||'').toLowerCase();
+  let filtered=students.filter(s=>s.name.toLowerCase().includes(q)||s.adm.toLowerCase().includes(q));
+  let html='<table><tr><th>Name</th><th>Adm</th><th>Class</th><th>Fees</th></tr>';
+  filtered.forEach(s=>{ html+=`<tr><td>${s.name}</td><td>${s.adm}</td><td>${s.cls}</td><td>${s.fees}</td></tr>`; });
+  html+='</table>';
+  if(filtered.length==0) html='<p>No students yet. Go to Admin and upload.</p>';
+  document.getElementById('list').innerHTML=html;
+}
+function clearAll(){ if(confirm('Delete all students?')){ students=[]; save(); } }
+updateCount(); renderList();
+</script>
+</body>
+</html>
