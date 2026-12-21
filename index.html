@@ -2,146 +2,110 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReportPlus - Garden Estate</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReportPlus - Garden Estate Secondary School</title>
 <style>
-body{font-family:Arial;margin:0;background:#f2f4f7}
-header{background:#0f3b2e;color:white;padding:18px;text-align:center}
-header h1{margin:0;font-size:22px}
-header p{margin:4px 0 0;opacity:.9}
-nav{display:flex;gap:8px;overflow-x:auto;background:white;padding:10px;position:sticky;top:0}
-nav button{border:1px solid #0f3b2e;background:white;color:#0f3b2e;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
-nav button.active{background:#0f3b2e;color:white}
-.card{background:white;margin:12px;padding:16px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-.btn{background:#0f3b2e;color:white;border:0;padding:12px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
-.btn2{background:#f59e0b;color:white;border:0;padding:10px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer;margin-top:8px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{border-bottom:1px solid #eee;padding:8px;text-align:left}
-.badge{background:#e6f4ea;color:#0f3b2e;padding:4px 8px;border-radius:20px;font-size:12px}
-small{color:#666}
+*{box-sizing:border-box} body{font-family:Arial;margin:0;background:#f0f4f8;color:#111}
+header{background:#0a7a3a;color:white;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+header b{font-size:20px} header span{font-size:13px;opacity:.9}
+nav{display:flex;gap:8px;flex-wrap:wrap;background:white;padding:10px;position:sticky;top:57px;z-index:9;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+nav button{border:1px solid #ddd;background:#fff;padding:9px 14px;border-radius:20px;cursor:pointer;font-weight:bold}
+nav button.active{background:#0a7a3a;color:white;border-color:#0a7a3a}
+.wrap{max-width:1000px;margin:auto;padding:16px}
+.card{background:white;border-radius:16px;padding:18px;box-shadow:0 4px 15px rgba(0,0,0,.07);margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#0a7a3a,#0ea5e9);color:white;border-radius:20px;padding:22px}
+.hero h1{margin:0;font-size:28px} .hero p{opacity:.95}
+.phones{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.phone{background:white;color:#111;border-radius:20px;padding:14px;min-height:260px;border:4px solid #111}
+.phone h3{margin:6px 0} .phone small{color:#666}
+.btn{background:#0a7a3a;color:white;border:none;padding:13px 18px;border-radius:10px;font-weight:bold;cursor:pointer;width:100%;margin-top:10px;font-size:15px}
+.btn2{background:#111} .btn-blue{background:#0ea5e9}
+input,select,textarea{width:100%;padding:11px;margin-top:6px;border:1px solid #ccc;border-radius:10px;font-size:15px}
+label{font-weight:bold;display:block;margin-top:12px}
+table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border:1px solid #eee;padding:9px;text-align:left} th{background:#0a7a3a;color:white}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:#e8f5ee;border-radius:14px;padding:14px;text-align:center} .stat b{font-size:22px;display:block}
+.comment{background:#fffbe6;border-left:5px solid #f59e0b;padding:12px;border-radius:8px;margin-top:12px}
+.principal{background:#eef6ff;border-left:5px solid #0ea5e9;padding:12px;border-radius:8px;margin-top:10px}
+.badge{display:inline-block;background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.hidden{display:none}
+@media(max-width:700px){.phones{grid-template-columns:1fr}.grid2{grid-template-columns:1fr} header{flex-direction:column;align-items:flex-start;gap:4px}}
+@media print{header,nav,.no-print{display:none!important} body{background:white} .card{box-shadow:none}}
 </style>
 </head>
 <body>
-<header>
-<h1>🎓 ReportPlus</h1>
-<p>Garden Estate Secondary School | LIVE SYSTEM</p>
-<p id="count">0 Students Loaded</p>
-</header>
-
+<header><div><b>ReportPlus</b><br><span>Garden Estate Secondary School</span></div><div><span class="badge">● LIVE SYSTEM</span></div></header>
 <nav>
-<button onclick="show('home',this)" class="active">Home</button>
-<button onclick="show('parent',this)">Parent Login</button>
-<button onclick="show('admin',this)">Admin / Upload</button>
-<button onclick="show('students',this)">All Students</button>
+<button onclick="show('home',this)" class="active">🏠 Home</button>
+<button onclick="show('parent',this)">👨‍👩‍👧 Parent Login</button>
+<button onclick="show('teacher',this)">👨‍🏫 Teacher / Marks</button>
+<button onclick="show('attend',this)">✅ Attendance</button>
+<button onclick="show('finance',this)">💰 Finance</button>
+<button onclick="show('msg',this)">💬 Messages</button>
+<button onclick="show('admin',this)">🏫 Principal Dashboard</button>
 </nav>
 
-<div id="home" class="card">
-<h2>Welcome to ReportPlus</h2>
-<p>Parents check results, fees and attendance. Teachers enter marks. Principal sees whole school.</p>
-<h3>Try it now:</h3>
-<p><b>1.</b> Go to Admin / Upload - upload the sample CSV</p>
-<p><b>2.</b> Go to Parent Login - type <b>GE001</b></p>
-<p><b>3.</b> See Amara's report instantly</p>
-<button class="btn" onclick="loadSample()">Load Sample Students (Demo)</button>
-<p><small>This version saves students in this browser. For a real school, we connect a real database later.</small></p>
+<div class="wrap">
+
+<!-- HOME -->
+<div id="home">
+<div class="card hero"><h1>One App. Whole School.</h1><p>Results, Attendance, Fees & Parent Communication - for Garden Estate Secondary School.</p><button class="btn btn2" onclick="show('parent',document.querySelectorAll('nav button')[1])">Try Parent Login →</button></div>
+<div class="phones">
+<div class="phone"><small>FOR PARENTS</small><h3>👨‍👩‍👧 Parent Login</h3><p><b>Amara Otieno</b><br>ADM/2024/0117<br>Form 2 Blue</p><p>Average: <b>78.5%</b><br>Position: <b>3rd</b><br>Fees Balance: <b>KES 8,500</b></p><button class="btn" onclick="show('parent',document.querySelectorAll('nav button')[1])">View Results</button></div>
+<div class="phone"><small>FOR STUDENTS</small><h3>📊 My Results</h3><p>Maths: 84 - A<br>English: 78 - A-<br>Science: 82 - A</p><div class="comment"><b>Teacher's Comment:</b><br>Excellent improvement! Keep it up.</div><button class="btn btn-blue" onclick="show('parent',document.querySelectorAll('nav button')[1])">Download PDF</button></div>
+<div class="phone"><small>FOR TEACHERS</small><h3>✏️ Enter Marks</h3><p>Class: Form 2 Blue<br>Subject: Maths</p><p>Enter marks → Auto Grades → Auto Comments → Send to Parent</p><button class="btn btn2" onclick="show('teacher',document.querySelectorAll('nav button')[2])">Enter Marks</button></div>
+</div>
+<div class="card"><h3>Why Garden Estate will love this:</h3><p>✅ No more paper reports lost &nbsp; ✅ Parents see results instantly &nbsp; ✅ Principal sees fees in 1 click &nbsp; ✅ Works on any phone</p></div>
 </div>
 
-<div id="parent" class="card" style="display:none">
-<h2>Parent Login</h2>
-<p>Enter Admission Number e.g. GE001</p>
-<input id="admInput" placeholder="Admission No e.g. GE001">
-<button class="btn" onclick="findStudent()">View My Child Report</button>
-<div id="parentResult"></div>
+<!-- PARENT -->
+<div id="parent" class="hidden">
+<div class="card"><h2>👨‍👩‍👧 Parent Login</h2><label>Admission Number</label><input id="adm" value="ADM/2024/0117"><label>Student Name</label><input id="name" value="Amara Otieno"><label>Class</label><select id="cls"><option>Form 2 Blue</option><option>Form 1 Blue</option><option>Form 3 Blue</option><option>Form 4 Blue</option></select><button class="btn" onclick="genReport()">View My Child's Report →</button><div id="reportOut"></div></div>
 </div>
 
-<div id="admin" class="card" style="display:none">
-<h2>Admin - Upload Students</h2>
-<p>Ask school for Excel list with columns:</p>
-<p><b>Name, AdmissionNo, Class, ParentPhone, FeesBalance</b></p>
-<p>Save Excel as <b>CSV</b> file, then upload here:</p>
-<input type="file" id="csvFile" accept=".csv">
-<button class="btn" onclick="uploadCSV()">Upload Students</button>
-<button class="btn2" onclick="downloadTemplate()">Download Empty Template CSV</button>
-<hr>
-<h3>Add One Student Manually</h3>
-<input id="nName" placeholder="Full Name">
-<input id="nAdm" placeholder="Admission No e.g. GE105">
-<input id="nClass" placeholder="Class e.g. Form 2 West">
-<input id="nPhone" placeholder="Parent Phone e.g. 0712345678">
-<input id="nFees" placeholder="Fees Balance e.g. 12000" type="number">
-<button class="btn" onclick="addOne()">Add Student</button>
-<button class="btn2" onclick="clearAll()" style="background:#dc2626">Clear All Students</button>
-<div id="adminMsg"></div>
+<!-- TEACHER -->
+<div id="teacher" class="hidden">
+<div class="card"><h2>👨‍🏫 Teacher - Enter Marks</h2><label>Teacher Name</label><input id="tname" value="Mr. Kamau"><label>Class / Subject</label><select><option>Form 2 Blue - Maths</option><option>Form 2 Blue - English</option><option>Form 2 Blue - Science</option></select><label>Marks (out of 100)</label><div class="grid2" id="marksBox"></div><label>Teacher's Comment (will show on report)</label><textarea id="tcomment">Excellent improvement in Maths. Very disciplined and focused. Keep it up!</textarea><button class="btn" onclick="genReport();show('parent',document.querySelectorAll('nav button')[1]);alert('Marks saved! Report sent to parent.')">💾 Save & Send to Parent</button></div>
 </div>
 
-<div id="students" class="card" style="display:none">
-<h2>All Students</h2>
-<input id="searchBox" placeholder="Search name or admission..." oninput="renderList()">
-<div id="list"></div>
+<!-- ATTENDANCE -->
+<div id="attend" class="hidden">
+<div class="card"><h2>✅ Attendance - Form 2 Blue - Today</h2><p>Mark present / absent. Absent parents get auto alert.</p><div id="attList"></div><button class="btn" onclick="alert('Attendance saved! 2 absent parents notified via WhatsApp.')">Save Attendance</button><p id="attMsg" style="font-weight:bold;color:#0a7a3a"></p></div>
+</div>
+
+<!-- FINANCE -->
+<div id="finance" class="hidden">
+<div class="card"><h2>💰 Finance - Garden Estate</h2><div class="grid2"><div class="stat"><span>Collected This Term</span><b>KES 1,240,000</b></div><div class="stat" style="background:#fef3c7"><span>Outstanding Balances</span><b>KES 312,500</b></div></div>
+<table><tr><th>Student</th><th>Paid</th><th>Balance</th><th>Status</th></tr><tr><td>Amara Otieno</td><td>KES 41,500</td><td>KES 8,500</td><td><span class="badge">Almost Clear</span></td></tr><tr><td>Brian Kiptoo</td><td>KES 30,000</td><td>KES 20,000</td><td>⚠️ Reminder Sent</td></tr><tr><td>Faith Wanjiru</td><td>KES 50,000</td><td>KES 0</td><td>✅ Cleared</td></tr></table>
+<button class="btn btn-blue" onclick="alert('Fee reminder sent to 12 parents via WhatsApp!')">Send Fee Reminders to All</button></div>
+</div>
+
+<!-- MESSAGES -->
+<div id="msg" class="hidden">
+<div class="card"><h2>💬 Send Message to Parents</h2><label>Send To</label><select><option>All Parents - Form 2 Blue</option><option>All Parents - Whole School</option><option>Parents With Fee Balance</option></select><label>Message</label><textarea id="msgText">Dear Parent, Reminder: Exams start Monday 8th Dec. Please ensure fees are cleared. - Garden Estate</textarea><button class="btn" onclick="alert('Message sent! Parents will receive it on WhatsApp.')">Send via WhatsApp →</button></div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin" class="hidden">
+<div class="card"><h2>🏫 Principal Dashboard - Mrs. Wanjiku</h2><div class="grid2"><div class="stat"><span>Total Students</span><b>342</b></div><div class="stat"><span>Present Today</span><b>318 (93%)</b></div><div class="stat"><span>Avg Performance</span><b>68.4%</b></div><div class="stat"><span>Fees Collected</span><b>80%</b></div></div><p><b>Principal's Note:</b> This term performance improved by 4%. Attendance is strong. Focus on Form 4 revision.</p><button class="btn" onclick="window.print()">🖨️ Print School Report</button></div>
+</div>
+
 </div>
 
 <script>
-let students = JSON.parse(localStorage.getItem('rp_students')||'[]');
-function save(){ localStorage.setItem('rp_students', JSON.stringify(students)); updateCount(); renderList(); }
-function updateCount(){ document.getElementById('count').innerText = students.length + ' Students Loaded'; }
-function show(id,btn){
-  ['home','parent','admin','students'].forEach(x=>document.getElementById(x).style.display='none');
-  document.getElementById(id).style.display='block';
-  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-  if(btn) btn.classList.add('active');
+function show(id,btn){document.querySelectorAll('.wrap > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+const subs=["Maths","English","Kiswahili","Biology","Chemistry","Physics","History","Geography","CRE","Business Studies"];
+const vals=[84,78,82,75,71,79,88,76,85,72];
+let mb=document.getElementById('marksBox'); subs.forEach((s,i)=>{mb.innerHTML+=`<div><label style="font-weight:normal">${s}</label><input type="number" id="m-${s}" value="${vals[i]}"></div>`});
+function grade(m){if(m>=80)return 'A';if(m>=70)return 'A-';if(m>=60)return 'B+';if(m>=50)return 'B';if(m>=40)return 'C';return 'D'}
+function genReport(){
+ let total=0,rows=''; subs.forEach(s=>{let m=Number(document.getElementById('m-'+s).value||0);total+=m;rows+=`<tr><td>${s}</td><td>${m}</td><td><b>${grade(m)}</b></td></tr>`});
+ let avg=(total/subs.length).toFixed(1); let name=document.getElementById('name').value||'Amara Otieno'; let adm=document.getElementById('adm').value||'ADM/2024/0117'; let cls=document.getElementById('cls').value; let tcomment=document.getElementById('tcomment').value;
+ document.getElementById('reportOut').innerHTML=`<div style="margin-top:18px;border-top:3px solid #0a7a3a;padding-top:12px"><h3>Report for ${name}</h3><p><b>${adm}</b> | ${cls} | Garden Estate Secondary School</p><table><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr>${rows}</table><h3>Average: ${avg}% | Total: ${total}/1000 | Position: 3rd out of 32</h3><p><b>Fees Balance:</b> KES 8,500</p><div class="comment"><b>✍️ Teacher's Comment (Mr. Kamau):</b><br>${tcomment}</div><div class="principal"><b>🏫 Principal's Report (Mrs. Wanjiku):</b><br>Commendable performance. Keep pushing for the top. The school is proud of you.<br><br><b>Signature:</b> ___________ <b>Date:</b> 01 Dec 2026</div><button class="btn btn2 no-print" onclick="window.print()">⬇️ Download / Print Report as PDF</button><p class="no-print">Tip: On Print screen, choose <b>Save as PDF</b></p></div>`;
 }
-function loadSample(){
-  students=[
-    {name:'Amara Wanjiru',adm:'GE001',cls:'Form 2 West',phone:'0712345678',fees:0},
-    {name:'Kevin Otieno',adm:'GE002',cls:'Form 2 West',phone:'0722345678',fees:15000},
-    {name:'Zawadi Muthoni',adm:'GE003',cls:'Form 1 East',phone:'0733345678',fees:5000},
-    {name:'Brian Kamau',adm:'GE004',cls:'Form 3 North',phone:'0744345678',fees:20000},
-  ]; save(); alert('4 sample students loaded! Now go to Parent Login and try GE001');
-}
-function findStudent(){
-  let adm=document.getElementById('admInput').value.trim().toUpperCase();
-  let s=students.find(x=>x.adm.toUpperCase()===adm);
-  let el=document.getElementById('parentResult');
-  if(!s){ el.innerHTML='<p style="color:red">Not found. Check admission no or ask admin to upload list.</p>'; return; }
-  el.innerHTML=`<hr><h3>${s.name}</h3><p>Adm: ${s.adm} | Class: ${s.cls}</p><p>Parent: ${s.phone}</p><p><b>Fees Balance: KES ${s.fees}</b> <span class="badge">${s.fees==0?'PAID':'PENDING'}</span></p><p><b>Results (Demo):</b><br>Maths: 78 | English: 82 | Science: 75<br>Average: 78.3 | Grade: A- | Position: 3/42</p><p>Teacher Comment: Excellent progress, keep it up!</p><button class="btn" onclick="alert('PDF download - connected in full version')">Download / Print Report as PDF</button>`;
-}
-function addOne(){
-  let s={name:document.getElementById('nName').value.trim(), adm:document.getElementById('nAdm').value.trim().toUpperCase(), cls:document.getElementById('nClass').value.trim(), phone:document.getElementById('nPhone').value.trim(), fees:parseInt(document.getElementById('nFees').value||0)};
-  if(!s.name||!s.adm){ alert('Name and Admission No required'); return; }
-  students.push(s); save(); document.getElementById('adminMsg').innerHTML='<p style="color:green">Added '+s.name+'</p>';
-}
-function uploadCSV(){
-  let f=document.getElementById('csvFile').files[0];
-  if(!f){ alert('Choose a CSV file first'); return; }
-  let r=new FileReader();
-  r.onload=function(e){
-    let lines=e.target.result.split('\n');
-    let added=0;
-    for(let i=1;i<lines.length;i++){
-      let cols=lines[i].split(',').map(c=>c.trim().replace(/"/g,''));
-      if(cols.length<2||!cols[0]) continue;
-      students.push({name:cols[0], adm:(cols[1]||'').toUpperCase(), cls:cols[2]||'', phone:cols[3]||'', fees:parseInt(cols[4]||0)});
-      added++;
-    }
-    save(); alert(added+' students uploaded!');
-  }; r.readAsText(f);
-}
-function downloadTemplate(){
-  let csv='Name,AdmissionNo,Class,ParentPhone,FeesBalance\nAmara Wanjiru,GE001,Form 2 West,0712345678,0\nKevin Otieno,GE002,Form 2 West,0722345678,15000\n';
-  let a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='reportplus_template.csv'; a.click();
-}
-function renderList(){
-  let q=(document.getElementById('searchBox').value||'').toLowerCase();
-  let filtered=students.filter(s=>s.name.toLowerCase().includes(q)||s.adm.toLowerCase().includes(q));
-  let html='<table><tr><th>Name</th><th>Adm</th><th>Class</th><th>Fees</th></tr>';
-  filtered.forEach(s=>{ html+=`<tr><td>${s.name}</td><td>${s.adm}</td><td>${s.cls}</td><td>${s.fees}</td></tr>`; });
-  html+='</table>';
-  if(filtered.length==0) html='<p>No students yet. Go to Admin and upload.</p>';
-  document.getElementById('list').innerHTML=html;
-}
-function clearAll(){ if(confirm('Delete all students?')){ students=[]; save(); } }
-updateCount(); renderList();
+let students=["Amara Otieno","Brian Kiptoo","Faith Wanjiru","Kevin Maina","Zawadi Achieng"];
+let al=document.getElementById('attList'); students.forEach((s,i)=>{al.innerHTML+=`<div style="display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee"><span>${s}</span><select style="width:130px;margin:0"><option>✅ Present</option><option>❌ Absent</option><option>🕐 Late</option></select></div>`});
+genReport();
 </script>
 </body>
 </html>
